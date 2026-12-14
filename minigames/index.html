@@ -3,109 +3,81 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <title>Mini Games Club</title>
-  <meta name="description" content="Mini Games Club — short arcade challenges with online rankings. Available on Google Play and the App Store." />
+  <meta name="description" content="Mini Games Club — short arcade challenges with online rankings." />
   <meta name="theme-color" content="#0A031A" />
-  <link rel="icon" href="app-icon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="icon" href="app-icon.png?v=3" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0a031a;
-      --cream: #fff3d6;
-      --muted: #c9bfd8;
       --gold: #ffd324;
       --cyan: #7df4ff;
+      --muted: #b9accf;
     }
 
     * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      min-height: 100%;
-    }
+    html, body { margin: 0; min-height: 100%; }
 
     body {
       min-height: 100vh;
       display: grid;
       place-items: center;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      color: var(--cream);
+      color: #f4eefc;
       background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(94, 0, 211, 0.35), transparent 55%),
-        radial-gradient(ellipse 55% 40% at 80% 100%, rgba(0, 238, 253, 0.06), transparent 50%),
-        linear-gradient(180deg, #170f27 0%, var(--bg) 55%, #05010f 100%);
+        radial-gradient(ellipse 90% 55% at 50% -5%, rgba(94, 0, 211, 0.38), transparent 58%),
+        linear-gradient(180deg, #170f27 0%, var(--bg) 60%, #04010c 100%);
       -webkit-font-smoothing: antialiased;
     }
 
     .shell {
-      width: min(100% - 2.5rem, 420px);
-      padding: 2.5rem 0 2.75rem;
+      width: min(100% - 2.5rem, 400px);
+      padding: 3rem 0;
       text-align: center;
     }
 
-    .icon {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 1.5rem;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow:
-        0 16px 40px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-
-    .icon img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .brand {
-      margin: 0 0 0.9rem;
-    }
+    .brand { margin: 0 0 1rem; }
 
     .brand-mini {
       display: block;
       font-family: Epilogue, system-ui, sans-serif;
       font-weight: 700;
-      font-size: clamp(1.85rem, 7vw, 2.35rem);
-      letter-spacing: 0.08em;
-      line-height: 1.05;
+      font-size: clamp(2rem, 8vw, 2.55rem);
+      letter-spacing: 0.1em;
+      line-height: 1;
       color: var(--gold);
-      text-shadow: 0 0 22px rgba(255, 211, 36, 0.32);
+      text-shadow: 0 0 28px rgba(255, 211, 36, 0.35);
     }
 
     .brand-club {
       display: block;
-      margin-top: 0.4rem;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      margin-top: 0.45rem;
       font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.36em;
-      line-height: 1;
+      font-size: 0.82rem;
+      letter-spacing: 0.4em;
       color: var(--cyan);
     }
 
     .tagline {
-      margin: 0 auto 1.85rem;
-      max-width: 22rem;
+      margin: 0 auto 2rem;
+      max-width: 20rem;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 500;
       line-height: 1.55;
     }
 
     .stores {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 0.35rem 0.5rem;
-      margin: 0 0 2.25rem;
+      gap: 0.65rem;
+      margin: 0 0 2.4rem;
     }
 
     .stores a {
@@ -119,82 +91,58 @@
       opacity: 0.92;
     }
 
-    .stores a:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 4px;
-      border-radius: 8px;
-    }
-
-    .badge-apple {
-      height: 44px;
+    .badge {
+      display: block;
+      height: 52px;
       width: auto;
     }
 
     .badge-google {
-      height: 64px;
-      width: auto;
-      /* El PNG oficial trae mucho padding; alinea visualmente con Apple */
-      margin: -6px 0;
+      height: 78px;
+      margin: -10px 0;
     }
 
     .links {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 0.65rem 1.25rem;
-      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.4rem;
+      margin-bottom: 1.35rem;
     }
 
     .links a {
-      color: rgba(235, 220, 255, 0.78);
+      color: rgba(244, 238, 252, 0.72);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      border-bottom: 1px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .links a:hover {
-      color: var(--gold);
-      border-bottom-color: rgba(255, 211, 36, 0.45);
-    }
+    .links a:hover { color: var(--gold); }
 
     .mail {
       margin: 0;
-      font-size: 0.82rem;
-      color: rgba(201, 191, 216, 0.75);
+      font-size: 0.84rem;
+      color: rgba(185, 172, 207, 0.8);
     }
 
     .mail a {
       color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255, 211, 36, 0.3);
       font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 211, 36, 0.35);
     }
-
-    .mail a:hover { color: #ffe98a; }
 
     .foot {
-      margin: 1.75rem 0 0;
+      margin: 1.6rem 0 0;
       font-size: 0.72rem;
       letter-spacing: 0.06em;
-      color: rgba(201, 191, 216, 0.45);
-    }
-
-    @media (max-width: 380px) {
-      .stores { flex-direction: column; }
-      .badge-google { height: 60px; }
-      .badge-apple { height: 42px; }
+      color: rgba(185, 172, 207, 0.4);
     }
   </style>
 </head>
 <body>
   <main class="shell">
-    <div class="icon">
-      <img src="app-icon.png" width="88" height="88" alt="" />
-    </div>
-
+    <!-- v3: tipografía + badges oficiales (sin logo antiguo) -->
     <h1 class="brand">
       <span class="brand-mini">MINI GAMES</span>
       <span class="brand-club">CLUB</span>
@@ -204,7 +152,7 @@
       Short arcade challenges — play, improve, climb the rankings.
     </p>
 
-    <div class="stores" aria-label="Download the app">
+    <div class="stores">
       <a
         href="https://apps.apple.com/search?term=Mini%20Games%20Club"
         rel="noopener noreferrer"
@@ -212,11 +160,11 @@
         aria-label="Download on the App Store"
       >
         <img
-          class="badge-apple"
-          src="badge-app-store.svg"
+          class="badge"
+          src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1609459200"
           alt="Download on the App Store"
-          width="148"
-          height="44"
+          width="156"
+          height="52"
         />
       </a>
       <a
@@ -226,11 +174,11 @@
         aria-label="Get it on Google Play"
       >
         <img
-          class="badge-google"
-          src="badge-google-play.png"
+          class="badge badge-google"
+          src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
           alt="Get it on Google Play"
-          width="166"
-          height="64"
+          width="200"
+          height="78"
         />
       </a>
     </div>
@@ -244,7 +192,6 @@
     <p class="mail">
       <a href="mailto:minigameschallenge@gmail.com">minigameschallenge@gmail.com</a>
     </p>
-
     <p class="foot">© Mini Games Club</p>
   </main>
 </body>
