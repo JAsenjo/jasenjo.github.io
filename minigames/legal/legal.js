@@ -38,6 +38,8 @@
     document.querySelectorAll("a[href]").forEach(function (a) {
       var raw = a.getAttribute("href");
       if (!raw || raw.indexOf("mailto:") === 0 || raw.indexOf("http") === 0) return;
+      // No tocar Home (`../`) ni rutas externas.
+      if (raw === "../" || raw.indexOf("../") === 0) return;
       if (raw.indexOf("privacy-policy.html") < 0 && raw.indexOf("terms-of-service.html") < 0) {
         return;
       }
